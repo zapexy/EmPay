@@ -27,7 +27,7 @@ export default function CreateTransaction() {
     resolver: zodResolver(createTransactionSchema),
     defaultValues: {
       type: "payment_task",
-      amount: 0,
+      amount: "0",
       utr: "",
       upi: "",
       description: "",
@@ -60,7 +60,6 @@ export default function CreateTransaction() {
   const onSubmit = (data: InsertTransaction) => {
     createMutation.mutate({
       ...data,
-      amount: Number(data.amount),
       utr: data.utr || null,
       upi: data.upi || null,
     });
@@ -138,18 +137,12 @@ export default function CreateTransaction() {
                   <FormControl>
                     <Input
                       type="number"
-                      step="1"
+                      step="0.01"
                       min="0"
-                      placeholder="Enter amount"
+                      placeholder="Enter amount (e.g., 499.96)"
                       {...field}
                       onChange={(e) => {
-                        const value = parseInt(e.target.value);
-                        field.onChange(isNaN(value) ? 0 : value);
-                      }}
-                      onKeyPress={(e) => {
-                        if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Enter') {
-                          e.preventDefault();
-                        }
+                        field.onChange(e.target.value);
                       }}
                       className="text-sm"
                       data-testid="input-amount"

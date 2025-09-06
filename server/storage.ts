@@ -29,7 +29,7 @@ export class MemStorage implements IStorage {
       {
         id: "tx1",
         type: "payment_task_reward",
-        amount: 40,
+        amount: "40.00",
         utr: "10133692726",
         upi: null,
         description: "Payment task reward 10133692726",
@@ -39,7 +39,7 @@ export class MemStorage implements IStorage {
       {
         id: "tx2", 
         type: "payment_task",
-        amount: 1000,
+        amount: "1000.00",
         utr: "10133692726",
         upi: null,
         description: "Payment task 10133692726",
@@ -49,7 +49,7 @@ export class MemStorage implements IStorage {
       {
         id: "tx3",
         type: "receive",
-        amount: 200,
+        amount: "200.00",
         utr: "689972317233",
         upi: "9931071170@ikwik",
         description: "Receive DS0eashuyfpa deduct 200.000000",
@@ -59,7 +59,7 @@ export class MemStorage implements IStorage {
       {
         id: "tx4",
         type: "receive", 
-        amount: 300,
+        amount: "300.00",
         utr: "533972317552",
         upi: "9931071170@ikwik",
         description: "Receive DS0eashuyfzx deduct 300.000000",
@@ -106,6 +106,7 @@ export class MemStorage implements IStorage {
       ...insertTransaction,
       id,
       createdAt: new Date(),
+      amount: insertTransaction.amount.toString(),
       utr: insertTransaction.utr ?? null,
       upi: insertTransaction.upi ?? null,
     };

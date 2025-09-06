@@ -1,12 +1,12 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, timestamp, numeric } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 export const transactions = pgTable("transactions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   type: text("type").notNull(), // 'payment_task_reward', 'payment_task', 'receive'
-  amount: integer("amount").notNull(),
+  amount: numeric("amount", { precision: 10, scale: 2 }).notNull(),
   utr: text("utr"),
   upi: text("upi"),
   description: text("description").notNull(),

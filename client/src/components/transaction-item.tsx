@@ -108,13 +108,13 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
   const getTypeColor = (type: string) => {
     switch (type) {
       case "receive":
-        return "text-red-600 bg-red-600/20";
+        return "text-red-600 bg-red-600/10";
       case "payment_task_reward":
-        return "text-green-600 bg-green-600/20";
+        return "text-green-600 bg-green-600/10";
       case "payment_task":
-        return "text-green-600 bg-green-600/20";
+        return "text-green-600 bg-green-600/10";
       default:
-        return "text-green-600 bg-green-600/20";
+        return "text-green-600 bg-green-600/10";
     }
   };
 
@@ -166,7 +166,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
               />
             </div>
             <div className="mt-3 mb-2">
-              <span className={`text-sm font-medium px-2 py-1 rounded ${getTypeColor(transaction.type)}`}>
+              <span className={`text-sm font-medium px-1 py-0.5 rounded-sm ${getTypeColor(transaction.type)}`}>
                 {getTypeLabel(transaction.type)}
               </span>
             </div>
@@ -175,7 +175,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
 
         {transaction.type !== "payment_task_reward" && (
           <div className="mb-2">
-            <span className={`text-sm font-medium px-2 py-1 rounded ${getTypeColor(transaction.type)}`}>
+            <span className={`text-sm font-medium px-1 py-0.5 rounded-sm ${getTypeColor(transaction.type)}`}>
               {getTypeLabel(transaction.type)}
             </span>
           </div>

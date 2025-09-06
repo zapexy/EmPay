@@ -17,6 +17,8 @@ export const transactions = pgTable("transactions", {
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
   createdAt: true,
+}).extend({
+  amount: z.union([z.string(), z.number()]).transform((val) => val.toString()),
 });
 
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;

@@ -19,6 +19,9 @@ export const insertTransactionSchema = createInsertSchema(transactions).omit({
   createdAt: true,
 }).extend({
   amount: z.union([z.string(), z.number()]).transform((val) => val.toString()),
+  time: z.union([z.string(), z.date()]).transform((val) => 
+    typeof val === 'string' ? new Date(val) : val
+  ),
 });
 
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;

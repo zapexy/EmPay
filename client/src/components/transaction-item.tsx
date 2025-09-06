@@ -49,7 +49,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
     
     switch (editField) {
       case "amount":
-        const amount = parseInt(editValue);
+        const amount = parseFloat(editValue);
         if (isNaN(amount)) {
           toast({
             title: "Error",
@@ -58,7 +58,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
           });
           return;
         }
-        updates.amount = amount;
+        updates.amount = amount.toString();
         break;
       case "description":
         updates.description = editValue;
@@ -185,7 +185,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
         <div className="space-y-2">
           <EditableField 
             label="Amount" 
-            value={transaction.amount.toString()} 
+            value={parseFloat(transaction.amount).toString()} 
             field="amount"
             testId={`text-amount-${transaction.id}`}
           />

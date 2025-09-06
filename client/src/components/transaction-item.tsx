@@ -106,7 +106,16 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
   };
 
   const getTypeColor = (type: string) => {
-    return type === "receive" ? "text-destructive" : "text-success";
+    switch (type) {
+      case "receive":
+        return "text-destructive bg-destructive/20";
+      case "payment_task_reward":
+        return "text-success bg-success/20";
+      case "payment_task":
+        return "text-success bg-success/20";
+      default:
+        return "text-success bg-success/20";
+    }
   };
 
   const formatTime = (time: Date) => {
@@ -125,9 +134,9 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
     testId: string;
   }) => (
     <div className="flex justify-between items-center">
-      <span className="text-base text-foreground">{label}</span>
+      <span className="text-sm text-primary">{label}</span>
       <span 
-        className="text-base text-primary font-medium editable-field cursor-pointer select-none"
+        className="text-sm text-primary font-medium editable-field cursor-pointer select-none"
         onDoubleClick={() => handleDoubleClick(field, value)}
         data-testid={testId}
       >
@@ -142,7 +151,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
         {/* Transaction Type Header */}
         {transaction.type === "payment_task_reward" && (
           <>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <EditableField 
                 label="Desc" 
                 value="Payment 1 order rewards 10" 
@@ -156,8 +165,8 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
                 testId={`text-time-header-${transaction.id}`}
               />
             </div>
-            <div className="mt-4 mb-2">
-              <span className={`text-base font-medium ${getTypeColor(transaction.type)}`}>
+            <div className="mt-3 mb-2">
+              <span className={`text-sm font-medium px-2 py-1 rounded ${getTypeColor(transaction.type)}`}>
                 {getTypeLabel(transaction.type)}
               </span>
             </div>
@@ -166,14 +175,14 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
 
         {transaction.type !== "payment_task_reward" && (
           <div className="mb-2">
-            <span className={`text-base font-medium ${getTypeColor(transaction.type)}`}>
+            <span className={`text-sm font-medium px-2 py-1 rounded ${getTypeColor(transaction.type)}`}>
               {getTypeLabel(transaction.type)}
             </span>
           </div>
         )}
 
         {/* Transaction Details */}
-        <div className="space-y-3">
+        <div className="space-y-2">
           <EditableField 
             label="Amount" 
             value={transaction.amount.toString()} 
@@ -200,9 +209,9 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
           )}
           
           <div className="flex justify-between items-start">
-            <span className="text-base text-foreground">Desc</span>
+            <span className="text-sm text-primary">Desc</span>
             <span 
-              className="text-base text-primary font-medium editable-field cursor-pointer select-none max-w-xs text-right"
+              className="text-sm text-primary font-medium editable-field cursor-pointer select-none max-w-xs text-right"
               onDoubleClick={() => handleDoubleClick("description", transaction.description)}
               data-testid={`text-description-${transaction.id}`}
             >

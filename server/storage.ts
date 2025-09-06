@@ -106,6 +106,8 @@ export class MemStorage implements IStorage {
       ...insertTransaction,
       id,
       createdAt: new Date(),
+      utr: insertTransaction.utr ?? null,
+      upi: insertTransaction.upi ?? null,
     };
     this.transactions.set(id, transaction);
     return transaction;

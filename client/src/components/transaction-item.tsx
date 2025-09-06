@@ -108,13 +108,13 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
   const getTypeColor = (type: string) => {
     switch (type) {
       case "receive":
-        return "text-red-600 bg-red-100";
+        return "text-red-600 bg-red-600/20";
       case "payment_task_reward":
-        return "text-green-600 bg-green-100";
+        return "text-green-600 bg-green-600/20";
       case "payment_task":
-        return "text-green-600 bg-green-100";
+        return "text-green-600 bg-green-600/20";
       default:
-        return "text-green-600 bg-green-100";
+        return "text-green-600 bg-green-600/20";
     }
   };
 

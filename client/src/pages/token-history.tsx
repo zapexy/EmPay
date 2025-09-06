@@ -48,13 +48,13 @@ export default function TokenHistory() {
         >
           <ArrowLeft className="w-6 h-6 text-primary" />
         </button>
-        <h1 className="text-lg font-medium text-primary" data-testid="text-title">
+        <h1 className="text-base font-medium text-primary" data-testid="text-title">
           Token History
         </h1>
       </div>
 
       {/* Transaction List */}
-      <div className="px-4 py-4 space-y-6">
+      <div className="px-4 py-4 space-y-4">
         {isLoading ? (
           <div className="flex items-center justify-center py-8">
             <div className="text-gray-500">Loading transactions...</div>

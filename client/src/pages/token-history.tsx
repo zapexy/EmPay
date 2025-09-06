@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Wifi, Battery, Signal } from "lucide-react";
+import { ArrowLeft, Wifi, Battery, Signal, Plus } from "lucide-react";
+import { Link } from "wouter";
 import TransactionItem from "@/components/transaction-item";
 import { type Transaction } from "@shared/schema";
 
@@ -73,6 +74,16 @@ export default function TokenHistory() {
           ))
         )}
       </div>
+
+      {/* Floating Action Button */}
+      <Link href="/create">
+        <button 
+          className="fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow"
+          data-testid="button-create-transaction"
+        >
+          <Plus className="w-6 h-6" />
+        </button>
+      </Link>
     </div>
   );
 }

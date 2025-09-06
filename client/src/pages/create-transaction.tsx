@@ -138,9 +138,19 @@ export default function CreateTransaction() {
                   <FormControl>
                     <Input
                       type="number"
+                      step="1"
+                      min="0"
                       placeholder="Enter amount"
                       {...field}
-                      onChange={(e) => field.onChange(Number(e.target.value))}
+                      onChange={(e) => {
+                        const value = parseInt(e.target.value);
+                        field.onChange(isNaN(value) ? 0 : value);
+                      }}
+                      onKeyPress={(e) => {
+                        if (!/[0-9]/.test(e.key) && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'Tab' && e.key !== 'Enter') {
+                          e.preventDefault();
+                        }
+                      }}
                       className="text-sm"
                       data-testid="input-amount"
                     />

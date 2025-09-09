@@ -1,25 +1,40 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
 import { User, ChevronDown, ChevronRight, Home, Layers, CreditCard, Users, RotateCcw, Coins, Banknote, Globe, MessageSquare, LogOut } from "lucide-react";
+import LoadingSpinner from "@/components/loading-spinner";
+import { sessionManager } from "@/utils/session-manager";
 
 export default function MePage() {
-  const [userId, setUserId] = useState("10018584");
-  const [quota, setQuota] = useState("0");
+  const [, setLocation] = useLocation();
+  const [userId, setUserId] = useState(sessionManager.getValue("userId") as string);
+  const [quota, setQuota] = useState(sessionManager.getValue("quota") as string);
   const [editField, setEditField] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDoubleClick = (field: string, currentValue: string) => {
     setEditField(field);
     setEditValue(currentValue);
   };
 
+  useEffect(() => {
+    const unsubscribe = sessionManager.subscribe(() => {
+      setUserId(sessionManager.getValue("userId") as string);
+      setQuota(sessionManager.getValue("quota") as string);
+    });
+
+    return unsubscribe;
+  }, []);
+
   const handleSave = () => {
     if (!editField) return;
     
     if (editField === "userId") {
       setUserId(editValue);
+      sessionManager.setValue("userId", editValue);
     } else if (editField === "quota") {
       setQuota(editValue);
+      sessionManager.setValue("quota", editValue);
     }
     
     setEditField(null);
@@ -38,6 +53,24 @@ export default function MePage() {
       handleCancel();
     }
   };
+
+  const handleNavigateToTokenHistory = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setLocation("/token-history");
+    }, 800);
+  };
+
+  const handleNavigateToHome = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setLocation("/");
+    }, 800);
+  };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -116,17 +149,18 @@ export default function MePage() {
             </button>
           </div>
 
-          <Link href="/token-history">
-            <div className="bg-white rounded-xl p-4">
-              <button className="flex items-center justify-between w-full">
-                <div className="flex items-center">
-                  <Coins className="w-5 h-5 text-primary mr-4" />
-                  <span className="text-primary font-medium">Token History</span>
-                </div>
-                <ChevronRight className="w-5 h-5 text-gray-400" />
-              </button>
-            </div>
-          </Link>
+          <div className="bg-white rounded-xl p-4">
+            <button 
+              onClick={handleNavigateToTokenHistory}
+              className="flex items-center justify-between w-full"
+            >
+              <div className="flex items-center">
+                <Coins className="w-5 h-5 text-primary mr-4" />
+                <span className="text-primary font-medium">Token History</span>
+              </div>
+              <ChevronRight className="w-5 h-5 text-gray-400" />
+            </button>
+          </div>
 
           <div className="bg-white rounded-xl p-4">
             <button className="flex items-center justify-between w-full">
@@ -180,12 +214,13 @@ export default function MePage() {
       {/* Bottom Navigation */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2">
         <div className="flex justify-between items-center">
-          <Link href="/">
-            <button className="flex flex-col items-center py-2 px-4">
-              <Home className="w-6 h-6 text-gray-400 mb-1" />
-              <span className="text-xs text-gray-400">Home</span>
-            </button>
-          </Link>
+          <button 
+            onClick={handleNavigateToHome}
+            className="flex flex-col items-center py-2 px-4"
+          >
+            <Home className="w-6 h-6 text-gray-400 mb-1" />
+            <span className="text-xs text-gray-400">Home</span>
+          </button>
           <button className="flex flex-col items-center py-2 px-4">
             <Layers className="w-6 h-6 text-gray-400 mb-1" />
             <span className="text-xs text-gray-400">Deposit</span>

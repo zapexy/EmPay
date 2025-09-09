@@ -1,13 +1,24 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, MessageSquare } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import LoadingSpinner from "@/components/loading-spinner";
 import TransactionItem from "@/components/transaction-item";
 import { type Transaction } from "@shared/schema";
 
 export default function TokenHistory() {
+  const [, setLocation] = useLocation();
+  const [isNavigating, setIsNavigating] = useState(false);
   const { data: transactions, isLoading, error } = useQuery<Transaction[]>({
     queryKey: ["/api/transactions"],
   });
+
+  const handleNavigateToCreate = () => {
+    setIsNavigating(true);
+    setTimeout(() => {
+      setLocation("/create");
+    }, 800);
+  };
 
   if (error) {
     return (
@@ -15,6 +26,10 @@ export default function TokenHistory() {
         <div className="text-red-500">Failed to load transactions</div>
       </div>
     );
+  }
+
+  if (isNavigating) {
+    return <LoadingSpinner />;
   }
 
   return (
@@ -58,11 +73,12 @@ export default function TokenHistory() {
 
       {/* Floating Chat Button */}
       <div className="fixed bottom-6 right-6">
-        <Link href="/create">
-          <button className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg">
-            <MessageSquare className="w-6 h-6 text-white" />
-          </button>
-        </Link>
+        <button 
+          onClick={handleNavigateToCreate}
+          className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg"
+        >
+          <MessageSquare className="w-6 h-6 text-white" />
+        </button>
       </div>
     </div>
   );

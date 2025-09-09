@@ -7,13 +7,50 @@ export default function Homepage() {
   const [todayReceived, setTodayReceived] = useState("0.00");
   const [topUpBonus, setTopUpBonus] = useState("0.00");
   const [teamCommission, setTeamCommission] = useState("0.00");
+  const [editField, setEditField] = useState<string | null>(null);
+  const [editValue, setEditValue] = useState("");
+
+  const handleDoubleClick = (field: string, currentValue: string) => {
+    setEditField(field);
+    setEditValue(currentValue);
+  };
+
+  const handleSave = () => {
+    if (!editField) return;
+    
+    if (editField === "balance") {
+      setBalance(editValue);
+    } else if (editField === "todayReceived") {
+      setTodayReceived(editValue);
+    } else if (editField === "topUpBonus") {
+      setTopUpBonus(editValue);
+    } else if (editField === "teamCommission") {
+      setTeamCommission(editValue);
+    }
+    
+    setEditField(null);
+    setEditValue("");
+  };
+
+  const handleCancel = () => {
+    setEditField(null);
+    setEditValue("");
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      handleSave();
+    } else if (e.key === "Escape") {
+      handleCancel();
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white px-4 py-4 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-primary" data-testid="app-title">
-          ShowPay
+        <h1 className="text-xl font-bold text-primary" data-testid="app-title">
+          EmPay
         </h1>
         <button className="p-2" data-testid="notification-bell">
           <Bell className="w-6 h-6 text-primary" />
@@ -24,7 +61,7 @@ export default function Homepage() {
         {/* Recharge Rewards Banner */}
         <div className="bg-gradient-to-r from-gray-900 to-gray-700 rounded-2xl p-6 mb-6 relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="text-orange-400 text-2xl font-bold mb-2">Recharge rewards</h2>
+            <h2 className="text-orange-400 text-lg font-bold mb-2">Recharge rewards</h2>
             <p className="text-white text-sm mb-1">First deposit 99Token</p>
             <p className="text-white text-sm mb-4">Deposit more and get more back</p>
             <button className="flex items-center text-white text-sm font-medium">
@@ -47,19 +84,19 @@ export default function Homepage() {
         <div className="grid grid-cols-2 gap-4 mb-6">
           <div className="bg-white rounded-xl p-4">
             <h3 className="text-primary font-semibold mb-2">USDT Ratio</h3>
-            <p className="text-primary text-xl font-bold">1 USDT ≈ 97.51 INR</p>
+            <p className="text-primary text-lg font-bold">1 USDT ≈ 97.51 INR</p>
             <p className="text-primary text-sm">Bonus ratio: 2%</p>
           </div>
           <div className="bg-white rounded-xl p-4">
             <h3 className="text-primary font-semibold mb-2">INR Bonus Ratio</h3>
-            <p className="text-primary text-4xl font-bold">4%</p>
+            <p className="text-primary text-3xl font-bold">4%</p>
           </div>
         </div>
 
         {/* UPI Binding */}
         <div className="mb-6">
           <p className="text-primary mb-4">You're not bound to UPI</p>
-          <button className="w-full bg-primary text-white py-4 rounded-xl font-semibold text-lg">
+          <button className="w-full bg-primary text-white py-3 rounded-xl font-semibold text-base">
             Bind UPI Now
           </button>
         </div>
@@ -68,29 +105,53 @@ export default function Homepage() {
         <div className="grid grid-cols-2 gap-4 mb-6">
           <div className="bg-white rounded-xl p-4 flex items-center justify-between">
             <div>
-              <p className="text-primary font-semibold">Balance</p>
-              <p className="text-2xl font-bold">{balance}</p>
+              <p className="text-primary font-semibold text-sm">Balance</p>
+              <p 
+                className="text-xl font-bold cursor-pointer hover:bg-gray-100 px-1 rounded"
+                onDoubleClick={() => handleDoubleClick("balance", balance)}
+                data-testid="editable-balance"
+              >
+                {balance}
+              </p>
             </div>
             <ChevronRight className="w-5 h-5 text-gray-400" />
           </div>
           <div className="bg-white rounded-xl p-4 flex items-center justify-between">
             <div>
-              <p className="text-primary font-semibold">Today Received</p>
-              <p className="text-2xl font-bold">{todayReceived}</p>
+              <p className="text-primary font-semibold text-sm">Today Received</p>
+              <p 
+                className="text-xl font-bold cursor-pointer hover:bg-gray-100 px-1 rounded"
+                onDoubleClick={() => handleDoubleClick("todayReceived", todayReceived)}
+                data-testid="editable-today-received"
+              >
+                {todayReceived}
+              </p>
             </div>
             <ChevronRight className="w-5 h-5 text-gray-400" />
           </div>
           <div className="bg-white rounded-xl p-4 flex items-center justify-between">
             <div>
-              <p className="text-primary font-semibold">Top up Bonus</p>
-              <p className="text-2xl font-bold">{topUpBonus}</p>
+              <p className="text-primary font-semibold text-sm">Top up Bonus</p>
+              <p 
+                className="text-xl font-bold cursor-pointer hover:bg-gray-100 px-1 rounded"
+                onDoubleClick={() => handleDoubleClick("topUpBonus", topUpBonus)}
+                data-testid="editable-top-up-bonus"
+              >
+                {topUpBonus}
+              </p>
             </div>
             <ChevronRight className="w-5 h-5 text-gray-400" />
           </div>
           <div className="bg-white rounded-xl p-4 flex items-center justify-between">
             <div>
-              <p className="text-primary font-semibold">Team Commission</p>
-              <p className="text-2xl font-bold">{teamCommission}</p>
+              <p className="text-primary font-semibold text-sm">Team Commission</p>
+              <p 
+                className="text-xl font-bold cursor-pointer hover:bg-gray-100 px-1 rounded"
+                onDoubleClick={() => handleDoubleClick("teamCommission", teamCommission)}
+                data-testid="editable-team-commission"
+              >
+                {teamCommission}
+              </p>
             </div>
             <ChevronRight className="w-5 h-5 text-gray-400" />
           </div>
@@ -98,7 +159,7 @@ export default function Homepage() {
 
         {/* Tutorial Section */}
         <div>
-          <h3 className="text-primary text-xl font-bold mb-4">Tutorial</h3>
+          <h3 className="text-primary text-lg font-bold mb-4">Tutorial</h3>
           <div className="bg-white rounded-xl p-4 mb-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
@@ -142,6 +203,48 @@ export default function Homepage() {
           </Link>
         </div>
       </div>
+
+      {/* Edit Dialog */}
+      {editField && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center"
+          onClick={(e) => e.target === e.currentTarget && handleCancel()}
+          data-testid="edit-overlay"
+        >
+          <div className="bg-white rounded-xl p-5 mx-5 w-full max-w-sm">
+            <h3 className="text-lg font-medium mb-4" data-testid="text-edit-title">
+              Edit {editField === "balance" ? "Balance" : editField === "todayReceived" ? "Today Received" : editField === "topUpBonus" ? "Top up Bonus" : "Team Commission"}
+            </h3>
+            
+            <input
+              type="text"
+              value={editValue}
+              onChange={(e) => setEditValue(e.target.value)}
+              onKeyDown={handleKeyPress}
+              className="w-full p-3 border border-gray-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              autoFocus
+              data-testid="input-edit-value"
+            />
+            
+            <div className="flex space-x-3 mt-4">
+              <button
+                onClick={handleSave}
+                className="flex-1 bg-primary text-white py-3 rounded-lg font-medium"
+                data-testid="button-save"
+              >
+                Save
+              </button>
+              <button
+                onClick={handleCancel}
+                className="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-medium"
+                data-testid="button-cancel"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

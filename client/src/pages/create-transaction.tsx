@@ -46,7 +46,7 @@ export default function CreateTransaction() {
         title: "Success",
         description: "Transaction created successfully",
       });
-      setLocation("/");
+      setLocation("/token-history");
     },
     onError: () => {
       toast({
@@ -90,7 +90,7 @@ export default function CreateTransaction() {
       {/* Header */}
       <div className="header-height bg-white flex items-center px-4 border-b border-gray-200">
         <button 
-          onClick={() => setLocation("/")}
+          onClick={() => setLocation("/token-history")}
           className="tap-target flex items-center justify-center w-11 h-11 -ml-3"
           data-testid="button-back"
         >
@@ -238,7 +238,7 @@ export default function CreateTransaction() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => setLocation("/")}
+                onClick={() => setLocation("/token-history")}
                 className="flex-1"
                 data-testid="button-cancel"
               >

@@ -43,15 +43,27 @@ export default function TokenHistory() {
 
       {/* Header */}
       <div className="header-height bg-white flex items-center px-4 border-b border-gray-200">
-        <button 
-          className="tap-target flex items-center justify-center w-11 h-11 -ml-3"
-          data-testid="button-back"
-        >
-          <ArrowLeft className="w-6 h-6 text-primary" />
-        </button>
+        <Link href="/">
+          <button 
+            className="tap-target flex items-center justify-center w-11 h-11 -ml-3"
+            data-testid="button-back"
+          >
+            <ArrowLeft className="w-6 h-6 text-primary" />
+          </button>
+        </Link>
         <h1 className="text-base font-medium text-primary" data-testid="text-title">
           Token History
         </h1>
+        <div className="ml-auto">
+          <Link href="/create">
+            <button 
+              className="flex items-center justify-center w-10 h-10 bg-primary rounded-full"
+              data-testid="button-create-transaction"
+            >
+              <Plus className="w-5 h-5 text-white" />
+            </button>
+          </Link>
+        </div>
       </div>
 
       {/* Transaction List */}
@@ -74,16 +86,6 @@ export default function TokenHistory() {
           ))
         )}
       </div>
-
-      {/* Floating Action Button */}
-      <Link href="/create">
-        <button 
-          className="fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow"
-          data-testid="button-create-transaction"
-        >
-          <Plus className="w-6 h-6" />
-        </button>
-      </Link>
     </div>
   );
 }

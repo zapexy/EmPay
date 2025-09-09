@@ -80,13 +80,13 @@ export default function MePage() {
           </div>
           <div className="mt-4">
             <span 
-              className="text-4xl font-bold text-primary cursor-pointer hover:bg-gray-100 px-1 rounded"
+              className="text-3xl font-bold text-primary cursor-pointer hover:bg-gray-100 px-1 rounded"
               onDoubleClick={() => handleDoubleClick("quota", quota)}
               data-testid="editable-quota"
             >
               {quota}
             </span>
-            <span className="text-lg text-gray-600 ml-2">INR</span>
+            <span className="text-base text-gray-600 ml-2">INR</span>
           </div>
           <p className="text-primary text-sm mt-2">Reward ratio 2%</p>
         </div>
@@ -94,7 +94,7 @@ export default function MePage() {
         {/* Invite Banner */}
         <div className="bg-gradient-to-r from-gray-900 to-purple-900 rounded-2xl p-6 mb-6 relative overflow-hidden">
           <div className="relative z-10">
-            <h3 className="text-white text-xl font-bold mb-1">Invite user <span className="text-purple-400">rewards</span></h3>
+            <h3 className="text-white text-lg font-bold mb-1">Invite user <span className="text-purple-400">rewards</span></h3>
             <p className="text-gray-300 text-sm">Earn team commissions</p>
           </div>
           <div className="absolute right-4 top-4">

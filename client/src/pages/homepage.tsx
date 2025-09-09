@@ -1,31 +1,50 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
 import { Bell, ChevronRight, Home, Layers, CreditCard, Users, User, ArrowRight } from "lucide-react";
+import LoadingSpinner from "@/components/loading-spinner";
+import { sessionManager } from "@/utils/session-manager";
 
 export default function Homepage() {
-  const [balance, setBalance] = useState("0.00");
-  const [todayReceived, setTodayReceived] = useState("0.00");
-  const [topUpBonus, setTopUpBonus] = useState("0.00");
-  const [teamCommission, setTeamCommission] = useState("0.00");
+  const [, setLocation] = useLocation();
+  const [balance, setBalance] = useState(sessionManager.getValue("balance") as string);
+  const [todayReceived, setTodayReceived] = useState(sessionManager.getValue("todayReceived") as string);
+  const [topUpBonus, setTopUpBonus] = useState(sessionManager.getValue("topUpBonus") as string);
+  const [teamCommission, setTeamCommission] = useState(sessionManager.getValue("teamCommission") as string);
   const [editField, setEditField] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDoubleClick = (field: string, currentValue: string) => {
     setEditField(field);
     setEditValue(currentValue);
   };
 
+  useEffect(() => {
+    const unsubscribe = sessionManager.subscribe(() => {
+      setBalance(sessionManager.getValue("balance") as string);
+      setTodayReceived(sessionManager.getValue("todayReceived") as string);
+      setTopUpBonus(sessionManager.getValue("topUpBonus") as string);
+      setTeamCommission(sessionManager.getValue("teamCommission") as string);
+    });
+
+    return unsubscribe;
+  }, []);
+
   const handleSave = () => {
     if (!editField) return;
     
     if (editField === "balance") {
       setBalance(editValue);
+      sessionManager.setValue("balance", editValue);
     } else if (editField === "todayReceived") {
       setTodayReceived(editValue);
+      sessionManager.setValue("todayReceived", editValue);
     } else if (editField === "topUpBonus") {
       setTopUpBonus(editValue);
+      sessionManager.setValue("topUpBonus", editValue);
     } else if (editField === "teamCommission") {
       setTeamCommission(editValue);
+      sessionManager.setValue("teamCommission", editValue);
     }
     
     setEditField(null);
@@ -44,6 +63,17 @@ export default function Homepage() {
       handleCancel();
     }
   };
+
+  const handleNavigateToProfile = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setLocation("/me");
+    }, 800);
+  };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -195,12 +225,13 @@ export default function Homepage() {
             <Users className="w-6 h-6 text-gray-400 mb-1" />
             <span className="text-xs text-gray-400">Team</span>
           </button>
-          <Link href="/me">
-            <button className="flex flex-col items-center py-2 px-4">
-              <User className="w-6 h-6 text-gray-400 mb-1" />
-              <span className="text-xs text-gray-400">Me</span>
-            </button>
-          </Link>
+          <button 
+            onClick={handleNavigateToProfile}
+            className="flex flex-col items-center py-2 px-4"
+          >
+            <User className="w-6 h-6 text-gray-400 mb-1" />
+            <span className="text-xs text-gray-400">Me</span>
+          </button>
         </div>
       </div>
 
